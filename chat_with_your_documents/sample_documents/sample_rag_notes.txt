@@ -1,0 +1,19 @@
+Retrieval-Augmented Generation (RAG)
+
+Retrieval-Augmented Generation is a method that combines information retrieval with a large language model. Instead of asking a model to answer only from its training data, a RAG system first searches a trusted collection of documents. It then provides the relevant passages to the language model as context.
+
+Embeddings
+
+An embedding is a numerical representation of text. Texts with related meanings can have vectors that are close to each other in an embedding space. Semantic similarity measures how closely two pieces of text are related in meaning.
+
+Chunking
+
+Long documents are split into smaller text sections called chunks. Overlapping chunks help preserve context across section boundaries. The chunk size should balance context and retrieval precision.
+
+Vector databases
+
+A vector database stores embeddings and supports similarity search. FAISS is a library for efficient similarity search over dense vectors. A RAG system can retrieve the most relevant chunks by comparing the question embedding with stored document embeddings.
+
+RAG workflow
+
+The common workflow is document ingestion, text extraction, chunking, embedding generation, vector indexing, question embedding, similarity search, context construction, and answer generation. The language model should be instructed to say when the retrieved context does not contain the answer.
